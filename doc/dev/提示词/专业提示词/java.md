@@ -4,6 +4,11 @@
 
 ## 枚举格式
 
+- 枚举值优先使用Integer类型，在字段上加 
+  com.baomidou.mybatisplus.annotation.EnumValue
+  com.fasterxml.jackson.annotation.JsonValue
+  @JSONField(serializeFeatures = JSONWriter.Feature.WriteEnumUsingToString)
+  实现 com.github.fanzezhen.fun.framework.core.model.enums.ICodeTextEnum
 - 枚举常量之间用逗号分隔
 - 最后一个常量保留逗号，分号独立成行（即使只有一个常量）
 - 原因：扩展时只新增行，Git diff 干净
@@ -36,6 +41,7 @@ public enum StatusEnum {
 
 通用测试理念见 `测试.md`，本节为 Java 专属；SpringBoot 集成测试（H2、`@SpringBootTest`、MockMvc）见 `java-springboot.md`。
 
+- 单元测试文件应该尽量合并，不要有太多单元测试类
 - 框架：JUnit 5；断言可配 AssertJ；mock 用 Mockito；架构约束用 ArchUnit
 - 命名配 `@DisplayName`，方法名如 `testRegisterUser_UsernameExists_ShouldThrowException`
 - 断言聚合用 `assertAll`（任一失败仍执行其余）：
